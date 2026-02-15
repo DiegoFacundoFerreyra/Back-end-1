@@ -3,7 +3,7 @@ const path = require("path");
 
 class ProductManager {
   constructor() {
-    this.path = path.join(__dirname, "./data/products.json");
+    this.path = path.join(__dirname, "../data/products.json");
   }
 
   getProducts() {
@@ -17,27 +17,28 @@ class ProductManager {
   }
 
   addProduct(productData) {
-    const prodcuts = this.getProducts();
+    const products = this.getProducts();
 
-    const newPoduct = {
-      id: product.length ? prodcuts[prodcuts.length - 1].id + 1 : 1,
+    const newProduct = {
+      id: products.length ? products[products.length - 1].id + 1 : 1,
       ...productData,
     };
 
-    products.push(newPoduct);
+    products.push(newProduct);
     fs.writeFileSync(this.path, JSON.stringify(products, null, 2));
-    return newPoduct;
+    return newProduct;
   }
 
   updateProduct(id, updatedFields) {
     const products = this.getProducts();
     const index = products.findIndex((p) => p.id === id);
+
     if (index === -1) return null;
 
     delete updatedFields.id;
 
     products[index] = {
-      ...[index],
+      ...products[index],
       ...updatedFields,
     };
 

@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": 1,
+    "title": "Aire acondicionado split de 2600 watts ",
+    "description": "Tecnologia on/off con 2 años de garantia",
+    "code": "ABC123",
+    "price": 638000,
+    "status": true,
+    "stock": 40,
+    "category": "Aires acondicionados",
+    "thumbnails": ["img1.jpg"]
+  }
+]

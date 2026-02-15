@@ -20,11 +20,12 @@ class CartManager {
     const carts = this.getCarts();
 
     const newCart = {
-      id: carts.legth ? carts[carts.legth - 1].id + 1 : 1,
+      id: carts.length ? carts[carts.length - 1].id + 1 : 1,
       products: [],
     };
 
     carts.push(newCart);
+
     fs.writeFileSync(this.path, JSON.stringify(carts, null, 2));
 
     return newCart;
@@ -36,7 +37,7 @@ class CartManager {
 
     if (!cart) return null;
 
-    const productInCart = cart.product.find((p) => p.rpoduct === pid);
+    const productInCart = cart.products.find((p) => p.product === pid);
 
     if (productInCart) {
       productInCart.quantity++;
@@ -45,6 +46,7 @@ class CartManager {
     }
 
     fs.writeFileSync(this.path, JSON.stringify(carts, null, 2));
+
     return cart;
   }
 }

@@ -1,7 +1,7 @@
 const express = require("express");
 const CartManager = require("../manager/CartManager");
 
-const router = expres.Router();
+const router = express.Router();
 const cartManager = new CartManager();
 
 router.post("/", (req, res) => {
@@ -14,7 +14,7 @@ router.get("/:cid", (req, res) => {
 
   cart
     ? res.json(cart.products)
-    : res.statuts(404).json({ error: "Carrito no encontrado" });
+    : res.status(404).json({ error: "Carrito no encontrado" });
 });
 
 router.post("/:cid/product/:pid", (req, res) => {
